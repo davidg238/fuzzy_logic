@@ -33,6 +33,27 @@ main:
     expr := Antecedent.fl-and a (Antecedent.fl-not (Antecedent.fl-set b))
     expect-near 0.6 expr.term-eval
 
+  test "FuzzySet" "right-angled triangles have full membership at their peak":
+    falling := FuzzySet 0.0 0.0 0.0 4.0 "poor"
+    falling.fuzzify -0.1
+    expect-near 0.0 falling.pertinence
+    falling.fuzzify 0.0
+    expect-near 1.0 falling.pertinence
+    falling.fuzzify 1.0
+    expect-near 0.75 falling.pertinence
+    falling.fuzzify 4.0
+    expect-near 0.0 falling.pertinence
+
+    rising := FuzzySet 6.0 9.0 9.0 9.0 "excellent"
+    rising.fuzzify 6.0
+    expect-near 0.0 rising.pertinence
+    rising.fuzzify 7.5
+    expect-near 0.5 rising.pertinence
+    rising.fuzzify 9.0
+    expect-near 1.0 rising.pertinence
+    rising.fuzzify 9.1
+    expect-near 0.0 rising.pertinence
+
   test "FuzzyRule" "weight scales antecedent power":
     in-set := FuzzySet 0.0 10.0 10.0 20.0 "a"
     out-set := FuzzySet 0.0 10.0 10.0 20.0 "b"
