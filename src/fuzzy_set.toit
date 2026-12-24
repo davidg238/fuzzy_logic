@@ -170,7 +170,7 @@ class LraTriangularSet extends FuzzySet:
   stype: return "tri.lra"
 
   lookup_ cVal/float -> float:
-    if cVal <= a_ or cVal >= d_:        return 0.0
+    if cVal < a_ or cVal >= d_:         return 0.0
     return y-falling cVal c_ d_
 
 
@@ -185,7 +185,7 @@ class RraTriangularSet extends FuzzySet:
   stype: return "tri.rra"
 
   lookup_ cVal/float -> float:
-    if cVal <= a_ or cVal >= d_:        return 0.0
+    if cVal <= a_ or cVal > d_:         return 0.0
     return y-rising cVal a_ b_
 
 
